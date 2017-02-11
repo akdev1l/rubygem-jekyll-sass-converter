@@ -4,7 +4,7 @@
 
 Name:		rubygem-%{gem_name}
 Version:	1.4.0
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Basic Sass converter for Jekyll
 
 License:	MIT
@@ -61,6 +61,9 @@ This package contains the documentation files for %{name}.
 
 
 %changelog
+* Sat Feb 11 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.0-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
+
 * Tue Aug 23 2016 Björn Esser <fedora@besser82.io> - 1.4.0-1
 - initial import (#1368846)
 
