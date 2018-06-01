@@ -1,66 +1,73 @@
-%{!?_pkgdocdir:%global _pkgdocdir %{_docdir}/%{name}-%{version}}
-%global git_url https://raw.githubusercontent.com/jekyll/%{gem_name}/master
 %global gem_name jekyll-sass-converter
 
-Name:		rubygem-%{gem_name}
-Version:	1.5.0
-Release:	3%{?dist}
-Summary:	Basic Sass converter for Jekyll
+Name:           rubygem-%{gem_name}
+Version:        1.5.2
+Release:        1%{?dist}
+Summary:        Basic Sass converter for Jekyll
+License:        MIT
 
-License:	MIT
-URL:		https://github.com/jekyll/%{gem_name}
-Source0:	https://rubygems.org/downloads/%{gem_name}-%{version}.gem
-Source1:	%{git_url}/History.markdown#/%{gem_name}-History.markdown
-Source2:	%{git_url}/LICENSE.txt#/%{gem_name}-LICENSE.txt
-Source3:	%{git_url}/README.md#/%{gem_name}-README.markdown
+URL:            https://github.com/jekyll/jekyll-sass-converter
+Source0:        https://rubygems.org/gems/%{gem_name}-%{version}.gem
 
-BuildArch:	noarch
-BuildRequires:	rubygems-devel
+BuildRequires:  ruby(release)
+BuildRequires:  rubygems-devel
+BuildRequires:  ruby
+
+BuildRequires:  rubygem(rspec)
+
+BuildArch:      noarch
 
 %description
-Let Jekyll build your Sass and SCSS!
+A basic Sass converter for Jekyll.
 
 
-%package doc
-Summary:	Documentation files for %{name}
+%package        doc
+Summary:        Documentation for %{name}
+Requires:       %{name} = %{version}-%{release}
+BuildArch:      noarch
 
-%description doc
-This package contains the documentation files for %{name}.
+%description    doc
+Documentation for %{name}.
 
 
 %prep
-%{__rm} -rf %{gem_name}-%{version}
-%{_bindir}/gem unpack %{SOURCE0}
-%setup -DTqn %{gem_name}-%{version}
-%{_bindir}/gem spec %{SOURCE0} -l --ruby > %{gem_name}.gemspec
+%setup -q -n %{gem_name}-%{version}
 
 
 %build
-%{_bindir}/gem build %{gem_name}.gemspec
+gem build ../%{gem_name}-%{version}.gemspec
+
 %gem_install
 
-
 %install
-%{__mkdir} -p %{buildroot}%{gem_dir}
-%{__cp} -a ./%{gem_dir}/* %{buildroot}%{gem_dir}
-%{__install} -pm0644 %{SOURCE1} ./History.markdown
-%{__install} -pm0644 %{SOURCE2} ./LICENSE
-%{__install} -pm0644 %{SOURCE3} ./README.markdown
+mkdir -p %{buildroot}%{gem_dir}
+cp -a .%{gem_dir}/* %{buildroot}%{gem_dir}/
+
+
+%check
+pushd .%{gem_instdir}
+rspec spec
+popd
 
 
 %files
+%dir %{gem_instdir}
+
+%{gem_libdir}
+
 %exclude %{gem_cache}
-%license LICENSE
-%doc History.markdown README.markdown
-%{gem_instdir}
+
 %{gem_spec}
 
+
 %files doc
-%doc %{_pkgdocdir}
 %doc %{gem_docdir}
 
 
 %changelog
+* Fri Jun 01 2018 Fabio Valentini <decathorpe@gmail.com> - 1.5.2-1
+- Update to version 1.5.2.
+
 * Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
@@ -78,3 +85,4 @@ This package contains the documentation files for %{name}.
 
 * Sun Aug 21 2016 Björn Esser <fedora@besser82.io> - 1.4.0-0.1
 - initial rpm-release (#1368846)
+
