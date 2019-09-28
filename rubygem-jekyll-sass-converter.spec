@@ -1,17 +1,25 @@
 %global gem_name jekyll-sass-converter
 
 Name:           rubygem-%{gem_name}
-Version:        2.0.0
+Version:        2.0.1
 Release:        1%{?dist}
 Summary:        Basic Sass converter for Jekyll
 License:        MIT
 
 URL:            https://github.com/jekyll/jekyll-sass-converter
 Source0:        https://rubygems.org/gems/%{gem_name}-%{version}.gem
+Source1:        %{url}/archive/v%{version}/%{gem_name}-%{version}.tar.gz
+
+# disable one slightly broken test depending on exact error message content
+Patch0:         00-disable-broken-test.patch
 
 BuildRequires:  ruby(release)
 BuildRequires:  rubygems-devel
 BuildRequires:  ruby
+
+BuildRequires:  rubygem(jekyll) >= 4.0.0
+BuildRequires:  rubygem(minima)
+BuildRequires:  rubygem(rspec)
 
 BuildArch:      noarch
 
@@ -31,6 +39,15 @@ Documentation for %{name}.
 %prep
 %setup -q -n %{gem_name}-%{version}
 
+# extract test files not shipped with the gem
+mkdir upstream && pushd upstream
+tar -xzvf %{SOURCE1}
+mv %{gem_name}-%{version}/spec ../spec
+popd && rm -r upstream
+
+%patch0 -p1
+
+
 
 %build
 gem build ../%{gem_name}-%{version}.gemspec
@@ -41,6 +58,10 @@ gem build ../%{gem_name}-%{version}.gemspec
 %install
 mkdir -p %{buildroot}%{gem_dir}
 cp -a .%{gem_dir}/* %{buildroot}%{gem_dir}/
+
+
+%check
+rspec spec
 
 
 %files
@@ -57,6 +78,9 @@ cp -a .%{gem_dir}/* %{buildroot}%{gem_dir}/
 
 
 %changelog
+* Sat Sep 28 2019 Fabio Valentini <decathorpe@gmail.com> - 2.0.1-1
+- Update to version 2.0.1.
+
 * Fri Sep 13 2019 Fabio Valentini <decathorpe@gmail.com> - 2.0.0-1
 - Update to version 2.0.0.
 
