@@ -1,17 +1,14 @@
 %global gem_name jekyll-sass-converter
 
 Name:           rubygem-%{gem_name}
-Version:        2.1.0
-Release:        5%{?dist}
+Version:        2.2.0
+Release:        1%{?dist}
 Summary:        Basic Sass converter for Jekyll
 License:        MIT
 
 URL:            https://github.com/jekyll/jekyll-sass-converter
 Source0:        https://rubygems.org/gems/%{gem_name}-%{version}.gem
 Source1:        %{url}/archive/v%{version}/%{gem_name}-%{version}.tar.gz
-
-# disable one slightly broken test depending on exact error message content
-Patch0:         00-disable-broken-test.patch
 
 BuildRequires:  ruby(release)
 BuildRequires:  rubygems-devel
@@ -47,9 +44,6 @@ mv %{gem_name}-%{version}/README.md ../
 mv %{gem_name}-%{version}/LICENSE.txt ../
 popd && rm -r upstream
 
-%patch0 -p1
-
-
 
 %build
 gem build ../%{gem_name}-%{version}.gemspec
@@ -83,6 +77,9 @@ rspec spec
 
 
 %changelog
+* Wed Mar 02 2022 Otto Urpelainen <oturpe@iki.fi> - 2.2.0-1
+- Update to 2.2.0
+
 * Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
 
