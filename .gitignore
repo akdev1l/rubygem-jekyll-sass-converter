@@ -1,5 +1,5 @@
 /results_*
 /*.src.rpm
+/noarch
+/.build*
 
-/jekyll-sass-converter-*.gem
-/jekyll-sass-converter-*.tar.gz

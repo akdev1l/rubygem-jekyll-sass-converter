@@ -1,3 +1,4 @@
+%bcond_with bootstrap
 %global gem_name jekyll-sass-converter
 
 Name:           rubygem-%{gem_name}
@@ -14,9 +15,13 @@ BuildRequires:  ruby(release)
 BuildRequires:  rubygems-devel
 BuildRequires:  ruby
 
+%if %{without bootstrap}
 BuildRequires:  rubygem(jekyll) >= 4.0.0
-BuildRequires:  rubygem(minima)
 BuildRequires:  rubygem(rspec)
+%else 
+%global __requires_exclude jekyll
+%endif
+BuildRequires:  rubygem(minima)
 
 BuildArch:      noarch
 
@@ -56,8 +61,10 @@ mkdir -p %{buildroot}%{gem_dir}
 cp -a .%{gem_dir}/* %{buildroot}%{gem_dir}/
 
 
+%if %{without bootstrap}
 %check
 rspec spec
+%endif
 
 
 %files
